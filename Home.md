@@ -45,13 +45,23 @@ Next, we'll configure our environment:
       Starting server in PID 21689.
       serving on http://0.0.0.0:6548
 
+To stop the server, simply hit ctrl+c.  If you would like to run the server as a daemon, then use this command:
+
+    > pserve development.ini --daemon
+
+to stop the daemon, use this command:
+
+    > pserver development.ini --stop-daemon
+
+Note that this will use a local sqlite database.  Setting up this server to work with another SQL server is outside the scope of this documentation.
+
 ###Scraper
 
 Next, we'll launch the scraper:
 
     > cd barkingowl-frontend
     > cd scraper
-    > python barkingowl-frontend-scraper.py
+    > python barkingowl-frontend-scraper.py start
 
 You will notice that some text may be printed to the screen that says ...
 
@@ -65,6 +75,10 @@ You will notice that some text may be printed to the screen that says ...
     Waiting 5 seconds ...
 
 Once you see the above text, the scraper and server have successfully been launched.
+
+If you would like to stop the scraper, then you can type:
+
+    > python barkingowl-frontend-scraper.py start
 
 ###Tests
 
