@@ -2,7 +2,7 @@ Welcome to the BarkingOwl FrontEnd Wiki!
 
 Looking for the old server version docs?  Check them out [here](https://github.com/thequbit/barkingowl-frontend/wiki/Old-Server-How-To).
 
-Looking for more info on the architecture of the BarkingOwl-FrontEnd?  Check that out [here]().
+Looking for more info on the architecture of the BarkingOwl-FrontEnd?  Check that out [here](https://github.com/thequbit/barkingowl-frontend/wiki/Architecture).
 
 Here is a brief overview of what BarkingOwl is, what the BarkingOwl FrontEnd is, and how you can use both of those tools to find documents of different types on websites.
 
