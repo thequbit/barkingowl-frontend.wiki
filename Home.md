@@ -94,6 +94,12 @@ You can not get to the server by going to [http://localhost:6548/](http://localh
 
 Once you go to the URL, you will see there are a number of things to configure.  First, we will create a TargetURL.  A target URL is a website we would like to scrape.  Note that we do not specify frequency information, nor document types here.  TargetURLs are just the website we are interested in, and we will setup a Scraping Job to actually perform the scraping.
 
+![Target URLs](https://raw.githubusercontent.com/thequbit/barkingowl-frontend/master/media/howto-target-urls.png)
+
 Next, we'll setup a Scraping Job with a frequency and a document type we are looking for.  Once this is added, the scrapers will immediately start looking for documents.  If you are looking at the scraper window, you will be able to see the scraper hard at work looking for documents!
 
+![Scraper Jobs](https://raw.githubusercontent.com/thequbit/barkingowl-frontend/master/media/howto-scraper-jobs.png)
+
 Finally, after the scraper has started looking, you will be able to go to the Documents page, and see the documents that the scraper has found.
+
+![Documents Page](https://raw.githubusercontent.com/thequbit/barkingowl-frontend/master/media/howto-documents.png)
