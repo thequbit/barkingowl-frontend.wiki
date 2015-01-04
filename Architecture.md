@@ -16,7 +16,7 @@ I am still working on the architecture wiki page, but the flow of things is pret
 
 6. Scraper sees new job, and starts scraping.
 
-6a.  As new documents are seen, it reports them back to the server
+    6a.  As new documents are seen, it reports them back to the server
 
 7. User goes to documents page and sees documents that were found
 
