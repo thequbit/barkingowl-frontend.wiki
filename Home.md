@@ -1,49 +1,99 @@
-Welcome to the barkingowl-frontend wiki!
+Welcome to the BarkingOwl FrontEnd Wiki!
 
-Getting started is easy!
+Here is a brief overview of what BarkingOwl is, what the BarkingOwl FrontEnd is, and how you can use both of those tools to find documents of different types on websites.
 
-    $ virtualenv barkingowl-frontend-venv
-    $ source barkingowl-frontend-venv/bin/activate
-    $ git clone https://github.com/thequbit/barkingowl-frontend
-    $ pip install barkingowl
-    $ cd barkingowl-frontend
-    $ python server.py
+First, BarkingOwl is a powerful web scraper that discovers different document types on any website you point it at.  Document types include PDF documents, HTML document, Images, Excel documents, Word documents, etc.  The BarkingOwl scraper uses a library called Magic that identifies the file types.  As long as the magic library has the file type in it, BarkingOwl can find it.
 
-This will launch a flask-based web server on port 8067.  You can access the site by going to this url:
+The BarkingOwl front-end allows for a far more user-friendly method to load target URL's (websites) into barkingowl, and then setup scraping jobs (periodic scraping events).  It also allows for quickly viewing what documents have been found by the scrapers.
 
-    http://127.0.0.1:8067/
+###Prerequisites 
 
-You will see a single, simple page.  On this page there are two main functions: 1) upload a csv file to the site so it can be configured into the barkingowl dispatcher, and 2) shutdown the entire barkingowl system.
+Let's get started by creating a virtualenv for the code base.  If you don't have virtualenv installed, here is the link on how to do so: http://docs.python-guide.org/en/latest/dev/virtualenvs/ (I recommend installing virtualenv and virtualenvwrapper as well).
 
-First, click the "Browse" button and select the csv file you would like to upload.
+    > mkvirtualenv barkingowl-frontend
 
-**notes:**
+We will need to install a few prerequisites before getting started:
 
-The CSV file must not have any leading spaces before the headers.  They should look like this:
+    > pip install pyramid
+    > pip install requests
+    > pip install barkingowl
 
-    target_url,title,description,max_link_level,doc_type,meta_data_0,meta_data_1, ...
+###Code Download
 
-There are only three required fields within the CSV file: target_url, max_link_level, and doc_type.  
+Now that we have our environment setup, we can clone the repo:
 
-    target_url:
-        This should be the URL that you want the barkingowl scraper to find documents on.
+    > clone http://github.com/thequbit/barkingowl-frontend
 
-    max_link_level:
-        This is the maximum link level that the scraper will follow.  The larger this number, the
-        longer the scraper will take and the more bandwidth it will use.
+###Configuration
 
-    doc_type:
-        This is the mime type of the file.  for pdf documents it is 'application/pdf'.
+Next, we'll configure our environment:
 
-Any additional fields will be dispatched to the scraper with the target_url and will be included within 
-the document_found broadcast from the scraper each time a document is found.
+    > cd barkingowl-frontend
+    > cd barkingowl-frontend-server
+    > python setup.py develop
+    > python initialize_barkingowl-frontend-server_db development.ini
+         -- lots of text will scroll here --
 
-Here is an example of a valid CSV file:
+### Server
 
-    target_url,title,description,max_link_level,doc_type
-    "http://timduffy.me/","TimDuffy.me","Tim Duffy's personal website",3,"application/pdf"
-    "http://mysecondwebsite.com/","A Website","A site that probably has documents on it",2,"application/pdf"
+    > pserve development.ini
 
-The second feature of the simple site is the "Shutdown System" button.  This sends a command out onto the
-AMQP bus that informs all of the parts of the barkingowl ecosystem (scraper, dispatcher, archiver).  This
-sends the command 'global_shutdown' with destination_id of 'broadcast' out onto the exchange 'barkingowl'.
+      Starting server in PID 21689.
+      serving on http://0.0.0.0:6548
+
+###Scraper
+
+Next, we'll launch the scraper:
+
+    > cd barkingowl-frontend
+    > cd scraper
+    > python barkingowl-frontend-scraper.py
+
+You will notice that some text may be printed to the screen that says ...
+
+    Registration failure, waiting 1 second to try again ...
+
+... repeated many times.  The scraper will try and register with the server every second until it has a successful registration.  Once registered, you should see the text below:
+
+    Checking for job ...
+    Job response received.
+    None
+    Waiting 5 seconds ...
+
+Once you see the above text, the scraper and server have successfully been launched.
+
+###Tests
+
+We'll now run a few tests to make sure that everything is running correctly.
+
+    > cd barkingowl-frontend
+    > chmod +x run_tests.sh
+    > ./run_tests.sh
+
+You will see lots of text scroll across the screen, and the final line should be:
+
+    All tests passed!
+
+or, if the tests did not pass:
+
+    Not all tests passed, please check your configuration and try again.
+
+In the event that the tests do not pass, go back through the list of items above to make sure you did not skip any steps.
+
+###Cleanup
+
+Finnaly, we'll blow away the development database that has the test data in it, and recreate it:
+
+    > cd barkingowl-frontend
+    > chmod +x cleanup.sh
+    > ./cleanup.sh
+
+###Using the Web Interface
+
+You can not get to the server by going to [http://localhost:6548/](http://localhost:6548/).  Note that if you are running the code on a server, and not the machine you will be viewing the website on, then you will want to replace 'localhost' with the IP address of the machine that is running the code.
+
+Once you go to the URL, you will see there are a number of things to configure.  First, we will create a TargetURL.  A target URL is a website we would like to scrape.  Note that we do not specify frequency information, nor document types here.  TargetURLs are just the website we are interested in, and we will setup a Scraping Job to actually perform the scraping.
+
+Next, we'll setup a Scraping Job with a frequency and a document type we are looking for.  Once this is added, the scrapers will immediately start looking for documents.  If you are looking at the scraper window, you will be able to see the scraper hard at work looking for documents!
+
+Finally, after the scraper has started looking, you will be able to go to the Documents page, and see the documents that the scraper has found.
