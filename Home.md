@@ -1,5 +1,9 @@
 Welcome to the BarkingOwl FrontEnd Wiki!
 
+Looking for the old server version docs?  Check them out [here](https://github.com/thequbit/barkingowl-frontend/wiki/Old-Server-How-To).
+
+Looking for more info on the architecture of the BarkingOwl-FrontEnd?  Check that out [here]().
+
 Here is a brief overview of what BarkingOwl is, what the BarkingOwl FrontEnd is, and how you can use both of those tools to find documents of different types on websites.
 
 First, BarkingOwl is a powerful web scraper that discovers different document types on any website you point it at.  Document types include PDF documents, HTML document, Images, Excel documents, Word documents, etc.  The BarkingOwl scraper uses a library called Magic that identifies the file types.  As long as the magic library has the file type in it, BarkingOwl can find it.
